@@ -1,0 +1,84 @@
+{
+  "kind": "declarative",
+  "schema_version": "1.4.0",
+  "meta": {
+    "name": "LEC MiniMax-H3（MS）",
+    "author": "LEC API",
+    "version": "1.0.0",
+    "description": "LEC 网关 MiniMax-H3（MS）文字生成视频端点，支持 480p 与 768p，时长 4–30 秒。",
+    "hints": {
+      "base_url": "https://api.lecapi.net",
+      "suggested_models": [
+        {
+          "id": "lec-ms-minimax-h3"
+        }
+      ]
+    }
+  },
+  "auth": {
+    "headers": {
+      "Authorization": "Bearer {{ api_key }}"
+    }
+  },
+  "submit": {
+    "method": "POST",
+    "url": "{{ base_url }}/v1/videos",
+    "body": {
+      "model": "{{ model }}",
+      "prompt": "{{ prompt }}",
+      "duration": "{{ duration }}",
+      "aspect_ratio": "{{ aspect_ratio }}",
+      "resolution": "{{ resolution }}"
+    },
+    "extract": {
+      "task_id": [
+        "$.id",
+        "$.task_id"
+      ],
+      "error": [
+        "$.error.message",
+        "$.error",
+        "$.message",
+        "$.base_resp.status_msg"
+      ]
+    }
+  },
+  "poll": {
+    "method": "GET",
+    "url": "{{ base_url }}/v1/videos/{{ task_id }}",
+    "extract": {
+      "status": [
+        "$.status"
+      ],
+      "video_url": [
+        "$.url",
+        "$.result_url",
+        "$.video.url"
+      ],
+      "error": [
+        "$.error.message",
+        "$.error",
+        "$.message",
+        "$.base_resp.status_msg"
+      ]
+    }
+  },
+  "status_map": {
+    "queued": "queued",
+    "in_progress": "running",
+    "completed": "succeeded",
+    "failed": "failed"
+  },
+  "capabilities": {
+    "text_to_video": true
+  },
+  "defaults": {
+    "resolution": "480p"
+  },
+  "enum_maps": {
+    "resolution": {
+      "480p": "480p",
+      "768p": "768P"
+    }
+  }
+}
