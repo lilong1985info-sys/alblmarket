@@ -1,0 +1,76 @@
+{
+  "kind": "declarative",
+  "schema_version": "1.4.0",
+  "meta": {
+    "name": "LEC QN 2.6 Flash（AP）",
+    "author": "LEC API",
+    "version": "1.0.0",
+    "description": "LEC 网关 QN 2.6 Flash（AP）文字生成视频端点，固定 720p，时长 4–30 秒。",
+    "hints": {
+      "base_url": "https://api.lecapi.net",
+      "suggested_models": [
+        {
+          "id": "lec-ap-qn-2-6-flash"
+        }
+      ]
+    }
+  },
+  "auth": {
+    "headers": {
+      "Authorization": "Bearer {{ api_key }}"
+    }
+  },
+  "submit": {
+    "method": "POST",
+    "url": "{{ base_url }}/v1/videos",
+    "body": {
+      "model": "{{ model }}",
+      "prompt": "{{ prompt }}",
+      "duration": "{{ duration }}",
+      "aspect_ratio": "{{ aspect_ratio }}"
+    },
+    "extract": {
+      "task_id": [
+        "$.id",
+        "$.task_id"
+      ],
+      "error": [
+        "$.error.message",
+        "$.error",
+        "$.message",
+        "$.base_resp.status_msg"
+      ]
+    }
+  },
+  "poll": {
+    "method": "GET",
+    "url": "{{ base_url }}/v1/videos/{{ task_id }}",
+    "extract": {
+      "status": [
+        "$.status"
+      ],
+      "video_url": [
+        "$.url",
+        "$.result_url",
+        "$.video.url"
+      ],
+      "error": [
+        "$.error.message",
+        "$.error",
+        "$.message",
+        "$.base_resp.status_msg"
+      ]
+    }
+  },
+  "status_map": {
+    "queued": "queued",
+    "in_progress": "running",
+    "completed": "succeeded",
+    "failed": "failed"
+  },
+  "capabilities": {
+    "text_to_video": true
+  },
+  "defaults": {},
+  "enum_maps": {}
+}
