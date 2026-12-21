@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "name": "LEC API 视频模型",
+  "description": "LEC API 常用视频生成模型的 ArcReel 声明式端点。",
+  "entries": [
+    {
+      "type": "endpoint",
+      "slug": "lec-grok-video-1-5-nw",
+      "path": "endpoints/lec-grok-video-1-5-nw/definition.json",
+      "name": "LEC Grok Video 1.5（NW）",
+      "author": "LEC API",
+      "version": "1.0.0",
+      "description": "LEC 网关 Grok Video 1.5（NW）文字生成视频端点，支持 480p、720p 与 1080p，时长 4–15 秒。",
+      "media_type": "video"
+    },
+    {
+      "type": "endpoint",
+      "slug": "lec-minimax-h3-ms",
+      "path": "endpoints/lec-minimax-h3-ms/definition.json",
+      "name": "LEC MiniMax-H3（MS）",
+      "author": "LEC API",
+      "version": "1.0.0",
+      "description": "LEC 网关 MiniMax-H3（MS）文字生成视频端点，支持 480p 与 768p，时长 4–30 秒。",
+      "media_type": "video"
+    },
+    {
+      "type": "endpoint",
+      "slug": "lec-qn-2-6-flash-ap",
+      "path": "endpoints/lec-qn-2-6-flash-ap/definition.json",
+      "name": "LEC QN 2.6 Flash（AP）",
+      "author": "LEC API",
+      "version": "1.0.0",
+      "description": "LEC 网关 QN 2.6 Flash（AP）文字生成视频端点，固定 720p，时长 4–30 秒。",
+      "media_type": "video"
+    },
+    {
+      "type": "endpoint",
+      "slug": "lec-qn-2-6-mw",
+      "path": "endpoints/lec-qn-2-6-mw/definition.json",
+      "name": "LEC QN 2.6（MW）",
+      "author": "LEC API",
+      "version": "1.0.0",
+      "description": "LEC 网关 QN 2.6（MW）文字生成视频端点，固定 720p，时长 4–30 秒。",
+      "media_type": "video"
+    }
+  ]
+}
